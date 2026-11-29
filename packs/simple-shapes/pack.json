@@ -1,0 +1,11 @@
+{
+  "id": "simple-shapes",
+  "name": "Simple Shapes",
+  "description": "Six tiny looping animations for everyday replies: a loading spinner, a bouncing ball, a beating heart, typing dots, a done check, and a progress bar. Drawn from scratch for GifHub and free to use (CC0).",
+  "author": "GifHub",
+  "authorURL": "https://github.com/cjgrover",
+  "tags": ["shapes", "loaders", "starter"],
+  "rating": "everyone",
+  "version": "1.0",
+  "updated": "2026-11-28"
+}

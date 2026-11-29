@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-29",
+  "packs": [
+    {
+      "id": "basic-reactions",
+      "name": "Basic Reactions",
+      "description": "Eight bold, one-word reactions that pop onto the screen: Yes, Nope, LOL, OK, Wow, BRB, Thanks, and Same. Drawn from scratch for GifHub and free to use (CC0).",
+      "author": "GifHub",
+      "authorURL": "https://github.com/cjgrover",
+      "cover": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/cover.png",
+      "previews": [
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/brb.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/lol.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/nope.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/ok.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/same.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/thanks.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/wow.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/yes.gif"
+      ],
+      "itemCount": 8,
+      "byteSize": 128058,
+      "tags": [
+        "reactions",
+        "starter",
+        "text"
+      ],
+      "rating": "everyone",
+      "version": "1.0",
+      "updated": "2026-11-29",
+      "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/basic-reactions.gifvaultpack",
+      "sha256": "449ea42a7b9326622be17a5591bc7251798a2ca58396aa819f0d26801de0697b"
+    },
+    {
+      "id": "simple-shapes",
+      "name": "Simple Shapes",
+      "description": "Six tiny looping animations for everyday replies: a loading spinner, a bouncing ball, a beating heart, typing dots, a done check, and a progress bar. Drawn from scratch for GifHub and free to use (CC0).",
+      "author": "GifHub",
+      "authorURL": "https://github.com/cjgrover",
+      "cover": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/cover.png",
+      "previews": [
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/beating-heart.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/bouncing-ball.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/done-check.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/loading-spinner.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/progress-bar.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/typing-dots.gif"
+      ],
+      "itemCount": 6,
+      "byteSize": 53616,
+      "tags": [
+        "loaders",
+        "shapes",
+        "starter"
+      ],
+      "rating": "everyone",
+      "version": "1.0",
+      "updated": "2026-11-28",
+      "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/simple-shapes.gifvaultpack",
+      "sha256": "7ea83b591383bae8a0a4d6a446ddc325ef48fe6427449702acb4c61d08a49023"
+    }
+  ]
+}
