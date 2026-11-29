@@ -26,4 +26,27 @@ Change the files, bump `version` (for example `1.0` to `1.1`), set `updated` to 
 5. To pull a pack, set `"removed": true` in its `pack.json`, rebuild the index, and merge. Note the
    reason in the commit message. Delete the folder later if the takedown is final.
 
+### In-app submissions
+
+Submissions from the app arrive as issues labelled `submission` (plus `new-pack` or `suggestion`). The
+upload is held by the GifHub Worker for 30 days and has already passed the format, GIF, and checksum checks.
+You need the moderator key (`export GIFHUB_MODERATOR_KEY=...`; ask the maintainer).
+
+1. Download it with the `curl` line in the issue and open it in GifHub, or look at the cover and GIF list
+   in the issue. Watch every GIF and check it against the rules.
+2. Approve:
+   - New pack: `python3 scripts/approve_submission.py <submission-id> --id <pack-id>`. This creates
+     `packs/<pack-id>/` with `source/`, `cover.gif`, `pack.json`, and the `.gifvaultpack`, rebuilds
+     `index.json`, and deletes the upload. Check `pack.json` (name, description, author, rating, tags),
+     re-run `build_index.py` after any edit, then commit and push or open a PR.
+   - Suggestion: `python3 scripts/approve_submission.py <submission-id> --into <pack-id>` adds the new GIFs
+     (duplicates are skipped) and bumps the pack's version so installs see **Update Available**.
+3. Reject: `python3 scripts/approve_submission.py <submission-id> --reject`, then close the issue saying
+   which rule applies.
+4. Repeat spam or abuse: `curl -X POST -H "X-GifHub-Moderator: $GIFHUB_MODERATOR_KEY"
+   https://gifhub-feedback.gifhub.workers.dev/v1/packs/submissions/<submission-id>/block` blocks that
+   device and network and deletes the upload.
+5. To pause all submissions, the maintainer sets the `packs:paused` key in the Worker's KV
+   (see FeedbackWorker/README.md in the app repo).
+
 Be kind in reviews. Decline clearly and say which rule applies.

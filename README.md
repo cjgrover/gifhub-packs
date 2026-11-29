@@ -39,9 +39,17 @@ Every pack must follow all of these. Packs that don't are declined or removed.
 
 ## Submitting a pack
 
-You can submit with a pull request or, if you'd rather not use git, an issue form.
+The easiest way is right in the app. You can also use a pull request or, if you'd rather not use git, an issue form.
 
-### Option A: pull request
+### In the app
+
+In GifHub, open **Browse Packs** and tap the share button (or **Suggest GIFs for This Pack** on a pack's page).
+Pick GIFs from your library, give them a name, description, and tags, confirm you have the right to share them
+under CC0, and tap **Submit**. It works on the free plan. Up to 100 GIFs and 50 MB per submission, 3 a day and
+10 a month. Each submission opens an issue here labelled `submission`, and a moderator turns approved ones into
+a pack. Uploads are deleted after 30 days whether or not they're approved.
+
+### Pull request
 
 1. Fork this repo and create `packs/<id>/` where `<id>` is lowercase letters, numbers, and dashes
    (for example `cat-reactions`).
@@ -55,7 +63,7 @@ You can submit with a pull request or, if you'd rather not use git, an issue for
 5. Run `python3 scripts/build_index.py`, then commit everything, including the updated `index.json`.
 6. Open a pull request and fill in the checklist. The **Validate packs** check must pass.
 
-### Option B: issue form
+### Issue form
 
 Open a [pack submission](../../issues/new?template=submit-pack.yml), attach your GIFs as a zip, and fill
 in the form. A maintainer builds the pack and opens the pull request for you.
