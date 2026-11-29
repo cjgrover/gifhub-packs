@@ -11,6 +11,9 @@ and writes index.json. Run with --check in CI to fail when index.json is out of 
 """
 import hashlib, json, os, re, sys, zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from source_rules import source_fields  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main"
 MAX_PACK = 50 * 1024 * 1024
@@ -41,6 +44,11 @@ def pack_entry(folder):
         errors += fail(f"{pid}: version must look like 1.0 or 1.2.3")
     if not DATE.match(str(meta.get("updated", ""))):
         errors += fail(f"{pid}: updated must be YYYY-MM-DD")
+    try:
+        credit = source_fields(meta.get("sourceTitle"), meta.get("sourceLinks"))
+    except ValueError as e:
+        credit = {}
+        errors += fail(f"{pid}: {e}")
     pack_path = os.path.join(folder, f"{pid}.gifvaultpack")
     if not os.path.exists(pack_path):
         return None, errors + fail(f"{pid}: missing {pid}.gifvaultpack")
@@ -89,6 +97,7 @@ def pack_entry(folder):
         "sha256": hashlib.sha256(data).hexdigest(),
         **({"removed": True} if meta.get("removed") else {}),
         **({"minimumBuild": int(meta["minimumBuild"])} if meta.get("minimumBuild") else {}),
+        **credit,
     }
     return entry, errors
 
