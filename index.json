@@ -3,6 +3,39 @@
   "updated": "2026-11-29",
   "packs": [
     {
+      "id": "dungeon-soup",
+      "name": "Dungeon Soup",
+      "description": "The Chaotic Good Barbarian from Dungeon Soup.",
+      "author": "GifHub community",
+      "cover": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/cover.gif",
+      "previews": [
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/ds-myblade-knowitsgood-only.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-cook-bigsubs.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-evil-bigsubs.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-lemon-bigsubs.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-neverask-short-bigsubs.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-salt-bigsubs.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-trash.gif"
+      ],
+      "itemCount": 7,
+      "byteSize": 28135885,
+      "tags": [
+        "barb"
+      ],
+      "rating": "everyone",
+      "version": "1.0",
+      "updated": "2026-11-29",
+      "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/dungeon-soup.gifvaultpack",
+      "sha256": "d0be71610519f4ce5d189073da93fb482d92913718768b1d3c53600f6d708061",
+      "sourceTitle": "Dungeon Soup",
+      "sourceLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/@DungeonSoup"
+        }
+      ]
+    },
+    {
       "id": "basic-reactions",
       "name": "Basic Reactions",
       "description": "Eight bold, one-word reactions that pop onto the screen: Yes, Nope, LOL, OK, Wow, BRB, Thanks, and Same. Drawn from scratch for GifHub and free to use (CC0).",
