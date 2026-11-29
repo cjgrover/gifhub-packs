@@ -1,1 +1,106 @@
-# gifhub-packs
+# GifHub Packs
+
+The community pack catalog for [GifHub](https://github.com/cjgrover/gifhub-feedback). Every pack listed in
+[`index.json`](index.json) shows up in the app under **+ › Browse Packs**, where anyone can install it for free.
+
+Only packs merged into `main` by a maintainer appear in the app. Opening a pull request or a submission
+issue doesn't publish anything until it has been reviewed.
+
+## What's in this repo
+
+```
+index.json                    The catalog the app reads (generated, don't edit by hand)
+packs/<id>/pack.json          Name, description, author, tags, rating, version, date
+packs/<id>/<id>.gifvaultpack  The pack itself, in GifHub's pack format
+packs/<id>/cover.png          Square cover, 320×320 or larger (cover.gif or cover.jpg also work)
+packs/<id>/source/            The GIFs that went into the pack, also used as the in-app preview strip
+scripts/make_pack.py          Builds a .gifvaultpack from a folder of GIFs
+scripts/build_index.py        Checks every pack and rebuilds index.json
+```
+
+The app reads `https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/index.json`, caches it, and works
+offline from the cached copy.
+
+## Pack rules
+
+Every pack must follow all of these. Packs that don't are declined or removed.
+
+1. **Original or licensed content only.** You made it, or you have the right to share it and say so
+   (for example CC0 or CC BY, with credit in the description). No clips from films, TV, sports broadcasts,
+   games, or other people's GIFs unless you own the rights.
+2. **No NSFW content.** No nudity, sexual content, graphic violence, or gore. Ratings are `everyone` or
+   `teen` (mild language or cartoon violence). Anything stronger isn't accepted.
+3. **No hate or harassment.** Nothing targeting people for who they are, and no real private individuals
+   without their consent.
+4. **No personal data, links, or ads** inside GIFs or descriptions.
+5. **Size limits:** up to 500 items and 50 MB per pack, and 40 MB per GIF. Smaller is better; most packs
+   should be well under 5 MB.
+6. **One theme per pack**, a clear name, and an honest description.
+
+## Submitting a pack
+
+You can submit with a pull request or, if you'd rather not use git, an issue form.
+
+### Option A: pull request
+
+1. Fork this repo and create `packs/<id>/` where `<id>` is lowercase letters, numbers, and dashes
+   (for example `cat-reactions`).
+2. Put your GIFs in `packs/<id>/source/`. File names become tags, so `happy-cat.gif` is tagged *happy* and *cat*.
+3. Build the pack:
+   ```
+   python3 scripts/make_pack.py packs/<id>/source packs/<id>/<id>.gifvaultpack --tags cats --collection "Cat Reactions"
+   ```
+   You can also export a pack from GifHub (Pro) and drop the `.gifvaultpack` in instead.
+4. Add `packs/<id>/cover.png` and `packs/<id>/pack.json` (copy one from `packs/basic-reactions`).
+5. Run `python3 scripts/build_index.py`, then commit everything, including the updated `index.json`.
+6. Open a pull request and fill in the checklist. The **Validate packs** check must pass.
+
+### Option B: issue form
+
+Open a [pack submission](../../issues/new?template=submit-pack.yml), attach your GIFs as a zip, and fill
+in the form. A maintainer builds the pack and opens the pull request for you.
+
+### Review
+
+Volunteer moderators check every submission against the rules above, watch every GIF, and make sure the
+pack imports cleanly. Approved packs are merged and appear in the app within about 15 minutes. Updates go
+through the same review; bump `version` in `pack.json` so people who installed the pack see
+**Update Available**.
+
+## Reporting a pack
+
+In GifHub, open the pack and tap **Report**. You can also
+[open a report](../../issues/new?template=report-pack.yml) here. Reports are checked quickly, and a pack
+can be pulled from every copy of the app right away.
+
+## Copyright and takedowns (DMCA)
+
+We respect copyright. If you believe a pack infringes your copyright, send a notice to
+**carson.optout+gifhub@mail.grokbot.com** with the subject "DMCA notice" and include:
+
+- your name and contact details;
+- the pack (its name or id) and which GIFs in it;
+- the original work you own, or a link to it;
+- a statement that you have a good-faith belief the use isn't authorised by you, your agent, or the law;
+- a statement, under penalty of perjury, that the notice is accurate and that you are the owner or
+  authorised to act for the owner;
+- your physical or electronic signature.
+
+When we receive a valid notice we remove the pack (or the affected GIFs) from the catalog, usually within
+two business days. Removing it from the catalog stops anyone from installing it in GifHub; copies people
+already installed stay on their devices because GifHub has no access to them. The submitter is told and
+can send a counter-notice to the same address. Repeat infringers are banned from submitting.
+
+You can also use the [report form](../../issues/new?template=report-pack.yml) for a quick heads-up, but
+please send the full notice by email so it has everything the law requires.
+
+### How removal works
+
+A maintainer sets `"removed": true` in the pack's `pack.json` (or deletes the folder) and rebuilds
+`index.json`. GifHub re-reads the index and refuses to install any pack that is marked removed or missing.
+
+## License
+
+The sample packs (`basic-reactions`, `simple-shapes`) were drawn from scratch with code in
+`samples-src/` and are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Every other pack is licensed by its author as stated in its description. The scripts are MIT licensed.
