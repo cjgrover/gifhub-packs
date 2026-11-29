@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Copyright (DMCA) notice
+    url: https://github.com/cjgrover/gifhub-packs#copyright-and-takedowns-dmca
+    about: How to send a formal takedown notice.
+  - name: GifHub app feedback
+    url: https://github.com/cjgrover/gifhub-feedback/issues
+    about: Bugs and ideas for the app itself.

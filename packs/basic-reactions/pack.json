@@ -1,0 +1,11 @@
+{
+  "id": "basic-reactions",
+  "name": "Basic Reactions",
+  "description": "Eight bold, one-word reactions that pop onto the screen: Yes, Nope, LOL, OK, Wow, BRB, Thanks, and Same. Drawn from scratch for GifHub and free to use (CC0).",
+  "author": "GifHub",
+  "authorURL": "https://github.com/cjgrover",
+  "tags": ["reactions", "text", "starter"],
+  "rating": "everyone",
+  "version": "1.0",
+  "updated": "2026-11-29"
+}

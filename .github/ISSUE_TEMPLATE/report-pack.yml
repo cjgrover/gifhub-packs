@@ -1,0 +1,44 @@
+name: Report a pack
+description: Tell the moderators about a pack that breaks the rules, infringes copyright, or doesn't work.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are checked quickly, and a pack can be pulled from the app right away. For a formal copyright (DMCA) notice, please also email the address in the [README](https://github.com/cjgrover/gifhub-packs#copyright-and-takedowns-dmca).
+  - type: input
+    id: pack-id
+    attributes:
+      label: Pack ID
+      description: Filled in for you when you tap Report in GifHub.
+    validations:
+      required: true
+  - type: input
+    id: pack-version
+    attributes:
+      label: Pack version
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What's wrong?
+      options:
+        - Copyright (it's my work, or someone else's)
+        - Sexual or explicit content
+        - Hateful, harassing, or violent content
+        - Personal information
+        - Broken or won't install
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which GIFs, and anything that helps us act on it.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: GifHub version

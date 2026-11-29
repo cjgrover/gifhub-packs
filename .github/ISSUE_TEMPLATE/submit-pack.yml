@@ -1,0 +1,66 @@
+name: Submit a pack
+description: Suggest a new pack for GifHub's Browse Packs catalog.
+title: "Pack submission: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! Please read the [pack rules](https://github.com/cjgrover/gifhub-packs#pack-rules) first. A moderator reviews every submission before it appears in the app.
+  - type: input
+    id: pack-name
+    attributes:
+      label: Pack name
+      placeholder: Cat Reactions
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences people will see in the app.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author name to show
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: cats, reactions, cute
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options:
+        - everyone
+        - teen (mild language or cartoon violence)
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: GIFs
+      description: Drag a zip of your GIFs (or a .gifvaultpack exported from GifHub) here.
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: Where the GIFs come from
+      description: Did you make them? If not, what's the license and where can we check it?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I made these GIFs or have the right to share them under the license above.
+          required: true
+        - label: The pack has no NSFW, hateful, or harassing content.
+          required: true
