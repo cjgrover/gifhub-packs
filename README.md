@@ -10,12 +10,14 @@ issue doesn't publish anything until it has been reviewed.
 
 ```
 index.json                    The catalog the app reads (generated, don't edit by hand)
-packs/<id>/pack.json          Name, description, author, tags, rating, version, date
+packs/<id>/pack.json          Name, description, author, tags, rating, version, date, optional source
 packs/<id>/<id>.gifvaultpack  The pack itself, in GifHub's pack format
 packs/<id>/cover.png          Square cover, 320×320 or larger (cover.gif or cover.jpg also work)
 packs/<id>/source/            The GIFs that went into the pack, also used as the in-app preview strip
 scripts/make_pack.py          Builds a .gifvaultpack from a folder of GIFs
 scripts/build_index.py        Checks every pack and rebuilds index.json
+scripts/source_rules.py       The rules for a pack's optional source credit
+scripts/approve_submission.py Turns an in-app submission into a pack (moderators)
 ```
 
 The app reads `https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/index.json`, caches it, and works
@@ -60,8 +62,30 @@ a pack. Uploads are deleted after 30 days whether or not they're approved.
    ```
    You can also export a pack from GifHub (Pro) and drop the `.gifvaultpack` in instead.
 4. Add `packs/<id>/cover.png` and `packs/<id>/pack.json` (copy one from `packs/basic-reactions`).
+   To credit where the GIFs come from, add the optional source fields (see [Source credit](#source-credit)).
 5. Run `python3 scripts/build_index.py`, then commit everything, including the updated `index.json`.
 6. Open a pull request and fill in the checklist. The **Validate packs** check must pass.
+
+### Source credit
+
+`pack.json` can say where the GIFs come from. Both fields are optional:
+
+```json
+"sourceTitle": "Show, movie, or creator name",
+"sourceLinks": [
+  { "platform": "youtube", "url": "https://www.youtube.com/@channel" },
+  { "platform": "website", "url": "https://example.com/" }
+]
+```
+
+- `sourceTitle`: up to 80 characters.
+- `sourceLinks`: up to 5. `platform` is one of `youtube`, `instagram`, `facebook`, `tiktok`, `x`, or
+  `website`. Every `url` must start with `https://`, have no login or port, and be on that platform's
+  site (`youtube.com`/`youtu.be`, `instagram.com`, `facebook.com`/`fb.com`/`fb.watch`, `tiktok.com`,
+  `x.com`/`twitter.com`); `website` links can be anywhere. Up to 300 characters each.
+
+`build_index.py` checks these and copies them into `index.json`, and the app shows them as a **Source**
+row on the pack page. A credit line doesn't replace rule 1: you still need the right to share the GIFs.
 
 ### Issue form
 

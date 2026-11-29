@@ -41,6 +41,10 @@ You need the moderator key (`export GIFHUB_MODERATOR_KEY=...`; ask the maintaine
      re-run `build_index.py` after any edit, then commit and push or open a PR.
    - Suggestion: `python3 scripts/approve_submission.py <submission-id> --into <pack-id>` adds the new GIFs
      (duplicates are skipped) and bumps the pack's version so installs see **Update Available**.
+   - Source: if the submitter gave a source (the **Source** section in the issue), it's copied into
+     `pack.json` as `sourceTitle`/`sourceLinks`. Open each link and make sure it really is the source.
+     Replace it with `--source-title "..." --source-link platform=https://...`, or drop it with
+     `--no-source`. A suggestion only fills in a source when the pack doesn't have one yet.
 3. Reject: `python3 scripts/approve_submission.py <submission-id> --reject`, then close the issue saying
    which rule applies.
 4. Repeat spam or abuse: `curl -X POST -H "X-GifHub-Moderator: $GIFHUB_MODERATOR_KEY"

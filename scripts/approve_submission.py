@@ -24,6 +24,9 @@ then, since the details come from the Worker otherwise. Only standard-library Py
 """
 import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, urllib.error, urllib.request, zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from source_rules import parse_link_arg, source_fields  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKER = "https://gifhub-feedback.gifhub.workers.dev"
 SUB_ID = re.compile(r"^[a-f0-9]{32}$")
@@ -108,6 +111,10 @@ def main():
     p.add_argument("--tags", help="comma-separated pack tags")
     p.add_argument("--author", help="credit line (default: the submitter's, or 'GifHub community')")
     p.add_argument("--rating", default="everyone", choices=["everyone", "teen"])
+    p.add_argument("--source-title", help="credit: the show, movie or creator (default: the submitter's)")
+    p.add_argument("--source-link", action="append", metavar="PLATFORM=URL",
+                   help="credit link, repeatable, up to 5 (default: the submitter's links)")
+    p.add_argument("--no-source", action="store_true", help="leave out the submitter's source")
     p.add_argument("--keep", action="store_true", help="don't delete the upload after approving")
     p.add_argument("--worker", default=os.environ.get("GIFHUB_WORKER_URL", WORKER))
     a = p.parse_args()
@@ -133,6 +140,22 @@ def main():
         data = open(a.file, "rb").read()
     gifs = read_gifs(data)
     today = datetime.date.today().isoformat()
+
+    # Source credit: flags win, then whatever the submitter gave (re-checked here; the Worker
+    # already checked it). Links are only ever https on the platform they name.
+    try:
+        if a.no_source:
+            credit = {}
+        else:
+            title = a.source_title if a.source_title is not None else info.get("sourceTitle")
+            links = [parse_link_arg(t) for t in a.source_link] if a.source_link else info.get("sourceLinks")
+            credit = source_fields(title, links)
+    except ValueError as e:
+        sys.exit(f"Source: {e}. Fix it with --source-title / --source-link, or pass --no-source.")
+    if credit:
+        print("Source:", credit.get("sourceTitle", "(no title)"))
+        for link in credit.get("sourceLinks", []):
+            print(f"  {link['platform']}: {link['url']}")
 
     if a.id:
         pid = a.id
@@ -165,6 +188,7 @@ def main():
             "updated": today,
             "submission": a.submission,
             "license": "CC0-1.0",
+            **credit,
         }
         added = len(gifs)
     else:
@@ -189,12 +213,24 @@ def main():
             sys.exit(f"Every GIF in this submission is already in {pid}. Reject it instead.")
         meta["version"] = bump(meta.get("version", "1.0"))
         meta["updated"] = today
+        if credit and (a.source_title is not None or a.source_link):
+            meta.pop("sourceTitle", None)
+            meta.pop("sourceLinks", None)
+            meta.update(credit)
+        elif credit and not (meta.get("sourceTitle") or meta.get("sourceLinks")):
+            meta.update(credit)
+        elif credit:
+            print(f"packs/{pid} already has a source, so the submitter's was left out. Pass --source-title/--source-link to replace it.")
 
     with open(os.path.join(folder, "pack.json"), "w") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    run("scripts/make_pack.py", f"packs/{pid}/source", f"packs/{pid}/{pid}.gifvaultpack",
-        "--tags", ",".join(meta["tags"]), "--collection", meta["name"])
+    pack_args = ["--tags", ",".join(meta["tags"]), "--collection", meta["name"]]
+    if meta.get("sourceTitle"):
+        pack_args += ["--source-title", meta["sourceTitle"]]
+    for link in meta.get("sourceLinks", []):
+        pack_args += ["--source-link", f"{link['platform']}={link['url']}"]
+    run("scripts/make_pack.py", f"packs/{pid}/source", f"packs/{pid}/{pid}.gifvaultpack", *pack_args)
     try:
         run("scripts/build_index.py")
     except subprocess.CalledProcessError:
