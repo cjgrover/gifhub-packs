@@ -1,0 +1,21 @@
+{
+  "id": "dungeon-soup",
+  "name": "Dungeon Soup",
+  "description": "The Chaotic Good Barbarian from Dungeon Soup.",
+  "author": "GifHub community",
+  "sourceTitle": "Dungeon Soup",
+  "sourceLinks": [
+    {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/@DungeonSoup"
+    }
+  ],
+  "tags": [
+    "barb"
+  ],
+  "rating": "everyone",
+  "version": "1.0",
+  "updated": "2026-11-29",
+  "submission": "5d0293811d44682021630d8103905416",
+  "license": "CC0-1.0"
+}
