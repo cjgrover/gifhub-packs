@@ -1,7 +1,35 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "packs": [
+    {
+      "id": "napoleon-dynamite",
+      "name": "Napoleon Dynamite",
+      "description": "Napoleon Dynamite",
+      "author": "GifHub community",
+      "cover": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/cover.gif",
+      "previews": [
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-backin82.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-bass.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-bowtosensei.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-feelike.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-getoffme.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-idiot.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-lucky.gif",
+        "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/source/nd-momcollege.gif"
+      ],
+      "itemCount": 10,
+      "byteSize": 33315427,
+      "tags": [
+        "movie"
+      ],
+      "rating": "everyone",
+      "version": "1.0",
+      "updated": "2026-11-30",
+      "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/napoleon-dynamite.gifvaultpack",
+      "sha256": "55af5001cd1a02467b3cbbc563da5184d84332559c0177223ad6aad57dcafb81",
+      "sourceTitle": "Napoleon Dynamite"
+    },
     {
       "id": "dungeon-soup",
       "name": "Dungeon Soup",
