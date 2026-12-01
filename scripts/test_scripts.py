@@ -210,6 +210,36 @@ class BuildIndexTests(unittest.TestCase):
             self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
             self.assertIn("20 MB", bad.stdout)
 
+    def test_mixed_pack_records_kinds_and_media_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            folder = tiny_gif_pack(root, "mixed-media", names=("wave.gif",), with_zip=False)
+            src = os.path.join(folder, "source")
+            write_bytes(os.path.join(src, "still.png"), b"\x89PNG\r\n\x1a\n")
+            write_bytes(os.path.join(src, "cheer.wav"), b"RIFF\x00\x00\x00\x00WAVEfmt ")
+            res = self.run_index(root)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            entry = next(p for p in read_json(os.path.join(root, "index.json"))["packs"] if p["id"] == "mixed-media")
+            self.assertEqual(entry["itemCount"], 3)
+            self.assertEqual(entry["mediaCounts"], {"gif": 1, "image": 1, "audio": 1})
+            self.assertEqual(entry["mediaKinds"], ["gif", "image", "audio"])
+            # Previews skip audio.
+            self.assertTrue(all(not u.endswith(".wav") for u in entry.get("previews") or []))
+            items = {i["filename"]: i for i in read_json(os.path.join(folder, "items.json"))["items"]}
+            self.assertEqual(items["wave.gif"]["kind"], "gif")
+            self.assertEqual(items["still.png"]["kind"], "png")
+            self.assertEqual(items["cheer.wav"]["kind"], "audio")
+
+    def test_gif_only_pack_still_has_media_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            res = self.run_index(root)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            entry = read_json(os.path.join(root, "index.json"))["packs"][0]
+            self.assertIn("mediaCounts", entry)
+            self.assertEqual(set(entry["mediaCounts"]), {"gif"})
+            self.assertEqual(entry["mediaKinds"], ["gif"])
+
     def test_check_fails_when_items_json_is_stale(self):
         with tempfile.TemporaryDirectory() as d:
             root = scratch_repo(d)

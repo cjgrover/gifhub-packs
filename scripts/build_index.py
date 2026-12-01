@@ -27,7 +27,31 @@ RATINGS = {"everyone", "teen"}
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
 VERSION = re.compile(r"^\d{1,6}(\.\d{1,6}){0,3}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-KIND = {".gif": "gif", ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg"}
+KIND = {
+    ".gif": "gif",
+    ".png": "png",
+    ".jpg": "jpeg",
+    ".jpeg": "jpeg",
+    ".heic": "heic",
+    ".webp": "webp",
+    ".m4a": "audio",
+    ".mp3": "audio",
+    ".wav": "audio",
+    ".caf": "audio",
+    ".aiff": "audio",
+    ".aif": "audio",
+    ".aac": "audio",
+}
+
+# User-facing type groups written to index.json as mediaCounts.
+MEDIA_GROUP = {
+    "gif": "gif",
+    "png": "image",
+    "jpeg": "image",
+    "heic": "image",
+    "webp": "image",
+    "audio": "audio",
+}
 
 
 def fail(msg):
@@ -88,7 +112,7 @@ def items_document(pid, names, folder, zip_meta):
         meta = zip_meta.get(sha) or {}
         original = meta.get("filename") or name
         tags = meta.get("tags") if isinstance(meta.get("tags"), list) else []
-        if meta.get("mediaKind") in {"gif", "png", "jpeg", "heic", "webp"}:
+        if meta.get("mediaKind") in {"gif", "png", "jpeg", "heic", "webp", "audio"}:
             kind = meta["mediaKind"]
         entry = {
             "filename": name,
@@ -191,7 +215,7 @@ def pack_entry(folder):
         "author": meta["author"],
         **({"authorURL": meta["authorURL"]} if meta.get("authorURL") else {}),
         "cover": f"{RAW}/packs/{pid}/{cover}",
-        **({"previews": [f"{RAW}/packs/{pid}/source/{name}" for name in names[:8]]} if names else {}),
+        **({"previews": [f"{RAW}/packs/{pid}/source/{name}" for name in names if KIND[os.path.splitext(name)[1].lower()] != "audio"][:8]} if names else {}),
         "itemCount": count,
         "byteSize": zip_info[0] if zip_info else items_bytes,
         "tags": sorted({t.lower() for t in meta["tags"]}),
@@ -205,6 +229,13 @@ def pack_entry(folder):
         **({"minimumBuild": int(meta["minimumBuild"])} if meta.get("minimumBuild") else {}),
         **credit,
     }
+    groups = {}
+    for item in items_doc["items"]:
+        group = MEDIA_GROUP.get(item.get("kind"), "gif")
+        groups[group] = groups.get(group, 0) + 1
+    order = ["gif", "image", "audio"]
+    entry["mediaCounts"] = {key: groups[key] for key in order if key in groups}
+    entry["mediaKinds"] = [key for key in order if key in groups]
     return entry, items_text, errors
 
 

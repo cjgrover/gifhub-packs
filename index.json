@@ -30,7 +30,13 @@
       "sha256": "55af5001cd1a02467b3cbbc563da5184d84332559c0177223ad6aad57dcafb81",
       "itemsUrl": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/napoleon-dynamite/items.json",
       "itemsSha256": "ff809e9e05b1e1734c0b861e182a747e58cbfd4939a927f2de3306469560eafd",
-      "sourceTitle": "Napoleon Dynamite"
+      "sourceTitle": "Napoleon Dynamite",
+      "mediaCounts": {
+        "gif": 10
+      },
+      "mediaKinds": [
+        "gif"
+      ]
     },
     {
       "id": "dungeon-soup",
@@ -65,6 +71,12 @@
           "platform": "youtube",
           "url": "https://www.youtube.com/@DungeonSoup"
         }
+      ],
+      "mediaCounts": {
+        "gif": 7
+      },
+      "mediaKinds": [
+        "gif"
       ]
     },
     {
@@ -97,7 +109,13 @@
       "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/basic-reactions.gifvaultpack",
       "sha256": "449ea42a7b9326622be17a5591bc7251798a2ca58396aa819f0d26801de0697b",
       "itemsUrl": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/items.json",
-      "itemsSha256": "2372b04782fed9f58c51113fe26845938e89c37c33202c61b8eba00e46d1b144"
+      "itemsSha256": "2372b04782fed9f58c51113fe26845938e89c37c33202c61b8eba00e46d1b144",
+      "mediaCounts": {
+        "gif": 8
+      },
+      "mediaKinds": [
+        "gif"
+      ]
     },
     {
       "id": "simple-shapes",
@@ -127,7 +145,13 @@
       "download": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/simple-shapes.gifvaultpack",
       "sha256": "7ea83b591383bae8a0a4d6a446ddc325ef48fe6427449702acb4c61d08a49023",
       "itemsUrl": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/items.json",
-      "itemsSha256": "9fd5f391f7f8457558db3322223c9bbfe3256ff4b70d6ec49f500fa00e3e5033"
+      "itemsSha256": "9fd5f391f7f8457558db3322223c9bbfe3256ff4b70d6ec49f500fa00e3e5033",
+      "mediaCounts": {
+        "gif": 6
+      },
+      "mediaKinds": [
+        "gif"
+      ]
     }
   ]
 }
