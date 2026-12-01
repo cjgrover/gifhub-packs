@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "basic-reactions",
+  "items": [
+    {
+      "filename": "brb.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/brb.gif",
+      "sha256": "413d3468cc4e4f7a38e5d60477ad3764e8c5c736af2816341b1ab55463c0207b",
+      "bytes": 13499,
+      "title": "brb",
+      "kind": "gif",
+      "tags": [
+        "brb",
+        "reactions",
+        "starter",
+        "text"
+      ]
+    },
+    {
+      "filename": "lol.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/lol.gif",
+      "sha256": "75bb0a80b59058a95575c20dd461b05fb3983b354676ef65b11d9a2e42e4223d",
+      "bytes": 11856,
+      "title": "lol",
+      "kind": "gif",
+      "tags": [
+        "lol",
+        "reactions",
+        "starter",
+        "text"
+      ]
+    },
+    {
+      "filename": "nope.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/nope.gif",
+      "sha256": "b9c6e0b8ad8855bd5aaac8af9e6ccc423006e90cc2238d16b0c36d491fa8dbb4",
+      "bytes": 16805,
+      "title": "nope",
+      "kind": "gif",
+      "tags": [
+        "nope",
+        "reactions",
+        "starter",
+        "text"
+      ]
+    },
+    {
+      "filename": "ok.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/ok.gif",
+      "sha256": "cafbca5005a6ebc3b1236850832efd4074a68f8206e9613f22ff2cdf960325a9",
+      "bytes": 12605,
+      "title": "ok",
+      "kind": "gif",
+      "tags": [
+        "ok",
+        "reactions",
+        "starter",
+        "text"
+      ]
+    },
+    {
+      "filename": "same.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/same.gif",
+      "sha256": "6d875ee5ce7e1c91da8173e0a73fb5eb94d38485e7529263feee862fd62834d1",
+      "bytes": 17652,
+      "title": "same",
+      "kind": "gif",
+      "tags": [
+        "reactions",
+        "same",
+        "starter",
+        "text"
+      ]
+    },
+    {
+      "filename": "thanks.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/thanks.gif",
+      "sha256": "b53221cd405a12d3cdc6fc966a758200a86580a1900180586cb399eaeba21d22",
+      "bytes": 17202,
+      "title": "thanks",
+      "kind": "gif",
+      "tags": [
+        "reactions",
+        "starter",
+        "text",
+        "thanks"
+      ]
+    },
+    {
+      "filename": "wow.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/wow.gif",
+      "sha256": "f38965d832feb98cbe98f83ae06f29580ccdb6ab8b525560327d5709d1e8a775",
+      "bytes": 19392,
+      "title": "wow",
+      "kind": "gif",
+      "tags": [
+        "reactions",
+        "starter",
+        "text",
+        "wow"
+      ]
+    },
+    {
+      "filename": "yes.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/basic-reactions/source/yes.gif",
+      "sha256": "fe022f161ba83d2487afdd6ac54304b33ce9fbad3501c7174b78c87936b730ef",
+      "bytes": 14800,
+      "title": "yes",
+      "kind": "gif",
+      "tags": [
+        "reactions",
+        "starter",
+        "text",
+        "yes"
+      ]
+    }
+  ]
+}

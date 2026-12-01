@@ -1,5 +1,5 @@
 """Tests for the catalog scripts. Run: python3 -m unittest discover -s scripts -p 'test_*.py'"""
-import json, os, subprocess, sys, tempfile, unittest, zipfile
+import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_rules as sr  # noqa: E402
@@ -100,16 +100,42 @@ class MakePackTests(unittest.TestCase):
 
 def scratch_repo(d):
     """A copy of the scripts and the basic-reactions pack, so the tests don't touch the real repo."""
-    import shutil
     root = os.path.join(d, "repo")
     shutil.copytree(SCRIPTS, os.path.join(root, "scripts"), ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(os.path.join(os.path.dirname(SCRIPTS), "packs", "basic-reactions"), os.path.join(root, "packs", "basic-reactions"))
     return root
 
 
+def tiny_gif_pack(root, pid, names=("wave.gif",), with_zip=True, oversized=False):
+    """A small pack under packs/<pid>, optionally without a zip."""
+    folder = os.path.join(root, "packs", pid)
+    src = os.path.join(folder, "source")
+    os.makedirs(src, exist_ok=True)
+    write_json(os.path.join(folder, "pack.json"), {
+        "id": pid,
+        "name": pid.replace("-", " ").title(),
+        "description": "A test pack",
+        "author": "Tests",
+        "version": "1.0",
+        "updated": "2026-11-30",
+        "rating": "everyone",
+        "tags": ["test"],
+    })
+    write_bytes(os.path.join(folder, "cover.gif"), b"GIF89a\x01\x00\x01\x00\x00\x00\x00;")
+    for name in names:
+        data = (b"GIF89a" + (b"\x00" * (20 * 1024 * 1024 + 1))) if oversized else b"GIF89a\x01\x00\x01\x00\x00\x00\x00;"
+        write_bytes(os.path.join(src, name), data)
+    if with_zip:
+        subprocess.run(
+            [sys.executable, os.path.join(root, "scripts", "make_pack.py"), src, os.path.join(folder, f"{pid}.gifvaultpack"), "--tags", "test"],
+            check=True, capture_output=True,
+        )
+    return folder
+
+
 class BuildIndexTests(unittest.TestCase):
-    def run_index(self, root):
-        return subprocess.run([sys.executable, os.path.join(root, "scripts", "build_index.py")], capture_output=True, text=True)
+    def run_index(self, root, *args):
+        return subprocess.run([sys.executable, os.path.join(root, "scripts", "build_index.py"), *args], capture_output=True, text=True)
 
     def test_source_is_checked_and_copied(self):
         with tempfile.TemporaryDirectory() as d:
@@ -134,6 +160,67 @@ class BuildIndexTests(unittest.TestCase):
             self.assertEqual(bad.returncode, 1)
             self.assertIn("https://", bad.stdout)
 
+    def test_zip_pack_also_gets_items_json(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            res = self.run_index(root)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            entry = read_json(os.path.join(root, "index.json"))["packs"][0]
+            self.assertIn("download", entry)
+            self.assertTrue(entry["download"].endswith(".gifvaultpack"))
+            self.assertIn("sha256", entry)
+            self.assertTrue(entry["itemsUrl"].endswith("/packs/basic-reactions/items.json"))
+            self.assertEqual(len(entry["itemsSha256"]), 64)
+            items_path = os.path.join(root, "packs", "basic-reactions", "items.json")
+            items_doc = read_json(items_path)
+            self.assertEqual(items_doc["schemaVersion"], 1)
+            self.assertEqual(items_doc["id"], "basic-reactions")
+            self.assertEqual(len(items_doc["items"]), entry["itemCount"])
+            with open(items_path, "rb") as handle:
+                raw = handle.read()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["itemsSha256"])
+            first = items_doc["items"][0]
+            for key in ("filename", "url", "sha256", "bytes", "title", "kind"):
+                self.assertIn(key, first)
+            self.assertTrue(first["url"].endswith("/packs/basic-reactions/source/" + first["filename"]))
+            # Older builds still get the zip size, not the unpacked total.
+            zip_size = os.path.getsize(os.path.join(root, "packs", "basic-reactions", "basic-reactions.gifvaultpack"))
+            self.assertEqual(entry["byteSize"], zip_size)
+
+    def test_pack_without_a_zip_is_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            tiny_gif_pack(root, "zip-free", names=("hello.gif", "bye.gif"), with_zip=False)
+            res = self.run_index(root)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            entry = next(p for p in read_json(os.path.join(root, "index.json"))["packs"] if p["id"] == "zip-free")
+            self.assertNotIn("download", entry)
+            self.assertNotIn("sha256", entry)
+            self.assertTrue(entry["itemsUrl"].endswith("/packs/zip-free/items.json"))
+            items = read_json(os.path.join(root, "packs", "zip-free", "items.json"))["items"]
+            self.assertEqual(len(items), 2)
+            self.assertEqual(entry["itemCount"], 2)
+            self.assertEqual(entry["byteSize"], sum(i["bytes"] for i in items))
+
+    def test_oversized_item_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            tiny_gif_pack(root, "too-big", names=("huge.gif",), with_zip=False, oversized=True)
+            bad = self.run_index(root)
+            self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
+            self.assertIn("20 MB", bad.stdout)
+
+    def test_check_fails_when_items_json_is_stale(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = scratch_repo(d)
+            self.assertEqual(self.run_index(root).returncode, 0)
+            self.assertEqual(self.run_index(root, "--check").returncode, 0)
+            items_path = os.path.join(root, "packs", "basic-reactions", "items.json")
+            write_bytes(items_path, b"{}\n")
+            stale = self.run_index(root, "--check")
+            self.assertEqual(stale.returncode, 1)
+            self.assertIn("items.json is out of date", stale.stdout)
+
 
 class ApproveSubmissionTests(unittest.TestCase):
     def test_new_pack_from_a_file_keeps_the_source(self):
@@ -157,6 +244,8 @@ class ApproveSubmissionTests(unittest.TestCase):
             self.assertEqual(entry["sourceTitle"], "Wave Show")
             manifest = manifest_of(os.path.join(root, "packs", "waves", "waves.gifvaultpack"))
             self.assertEqual(manifest["sourceTitle"], "Wave Show")
+            self.assertTrue(entry["itemsUrl"].endswith("/packs/waves/items.json"))
+            self.assertTrue(os.path.exists(os.path.join(root, "packs", "waves", "items.json")))
 
             bad = subprocess.run(args[:-2] + ["--source-link", "x=http://x.com/a", "--id", "waves2"], capture_output=True, text=True, cwd=root)
             self.assertNotEqual(bad.returncode, 0)

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "simple-shapes",
+  "items": [
+    {
+      "filename": "beating-heart.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/beating-heart.gif",
+      "sha256": "1a721f84e146adefc31fb63f215f0c83fda10acf09852c200f1f423c5b7994cc",
+      "bytes": 4407,
+      "title": "beating heart",
+      "kind": "gif",
+      "tags": [
+        "beating",
+        "heart",
+        "loaders",
+        "shapes",
+        "starter"
+      ]
+    },
+    {
+      "filename": "bouncing-ball.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/bouncing-ball.gif",
+      "sha256": "8f6790b4ae9e2e5dbada618bce83e28b238b7216e61f08af6847f366c5f1271e",
+      "bytes": 6945,
+      "title": "bouncing ball",
+      "kind": "gif",
+      "tags": [
+        "ball",
+        "bouncing",
+        "loaders",
+        "shapes",
+        "starter"
+      ]
+    },
+    {
+      "filename": "done-check.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/done-check.gif",
+      "sha256": "2ad507bce0f6c6de53047a407e0c5b852148572e496de2908e3caf56c70a525f",
+      "bytes": 5837,
+      "title": "done check",
+      "kind": "gif",
+      "tags": [
+        "check",
+        "done",
+        "loaders",
+        "shapes",
+        "starter"
+      ]
+    },
+    {
+      "filename": "loading-spinner.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/loading-spinner.gif",
+      "sha256": "2790aa89fd29cc7001f4e1f5dbc8e24b1276a31c4c1aeee0ea7aa3182e6a8f72",
+      "bytes": 12513,
+      "title": "loading spinner",
+      "kind": "gif",
+      "tags": [
+        "loaders",
+        "loading",
+        "shapes",
+        "spinner",
+        "starter"
+      ]
+    },
+    {
+      "filename": "progress-bar.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/progress-bar.gif",
+      "sha256": "8a1e1a96538c4f415c024280ad44f1d862ec65136de8bd81e8577ffd15578f89",
+      "bytes": 13862,
+      "title": "progress bar",
+      "kind": "gif",
+      "tags": [
+        "bar",
+        "loaders",
+        "progress",
+        "shapes",
+        "starter"
+      ]
+    },
+    {
+      "filename": "typing-dots.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/simple-shapes/source/typing-dots.gif",
+      "sha256": "786a740b719efbf1af241ff6c5d211af9e5f625892ce9c46752eb1484f2b5088",
+      "bytes": 6613,
+      "title": "typing dots",
+      "kind": "gif",
+      "tags": [
+        "dots",
+        "loaders",
+        "shapes",
+        "starter",
+        "typing"
+      ]
+    }
+  ]
+}

@@ -11,17 +11,19 @@ issue doesn't publish anything until it has been reviewed.
 ```
 index.json                    The catalog the app reads (generated, don't edit by hand)
 packs/<id>/pack.json          Name, description, author, tags, rating, version, date, optional source
-packs/<id>/<id>.gifvaultpack  The pack itself, in GifHub's pack format
+packs/<id>/items.json         Per-GIF manifest (generated, don't edit by hand)
+packs/<id>/source/            The GIFs in the pack, also used as the in-app preview strip
 packs/<id>/cover.png          Square cover, 320×320 or larger (cover.gif or cover.jpg also work)
-packs/<id>/source/            The GIFs that went into the pack, also used as the in-app preview strip
+packs/<id>/<id>.gifvaultpack  Optional zip for older GifHub builds (TestFlight 22 and earlier)
 scripts/make_pack.py          Builds a .gifvaultpack from a folder of GIFs
-scripts/build_index.py        Checks every pack and rebuilds index.json
+scripts/build_index.py        Checks every pack and rebuilds index.json and items.json
 scripts/source_rules.py       The rules for a pack's optional source credit
 scripts/approve_submission.py Turns an in-app submission into a pack (moderators)
 ```
 
 The app reads `https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/index.json`, caches it, and works
-offline from the cached copy.
+offline from the cached copy. Current GifHub builds then fetch each pack's `items.json` and download only the
+GIFs that aren't already in the vault. Older builds install the optional `.gifvaultpack` zip when one is listed.
 
 ## Pack rules
 
@@ -35,8 +37,9 @@ Every pack must follow all of these. Packs that don't are declined or removed.
 3. **No hate or harassment.** Nothing targeting people for who they are, and no real private individuals
    without their consent.
 4. **No personal data, links, or ads** inside GIFs or descriptions.
-5. **Size limits:** up to 500 items and 50 MB per pack, and 40 MB per GIF. Smaller is better; most packs
-   should be well under 5 MB.
+5. **Size limits:** up to 200 GIFs and 20 MB per GIF. A `.gifvaultpack` zip, if you include one, must stay
+   under 50 MB so older app builds can still install it. New or large packs can omit the zip entirely.
+   Smaller is better; most packs should be well under 5 MB.
 6. **One theme per pack**, a clear name, and an honest description.
 
 ## Submitting a pack
@@ -56,14 +59,15 @@ a pack. Uploads are deleted after 30 days whether or not they're approved.
 1. Fork this repo and create `packs/<id>/` where `<id>` is lowercase letters, numbers, and dashes
    (for example `cat-reactions`).
 2. Put your GIFs in `packs/<id>/source/`. File names become tags, so `happy-cat.gif` is tagged *happy* and *cat*.
-3. Build the pack:
+3. Add `packs/<id>/cover.png` and `packs/<id>/pack.json` (copy one from `packs/basic-reactions`).
+   To credit where the GIFs come from, add the optional source fields (see [Source credit](#source-credit)).
+4. A `.gifvaultpack` zip is optional. Include one if you want older GifHub builds to be able to install the pack:
    ```
    python3 scripts/make_pack.py packs/<id>/source packs/<id>/<id>.gifvaultpack --tags cats --collection "Cat Reactions"
    ```
    You can also export a pack from GifHub (Pro) and drop the `.gifvaultpack` in instead.
-4. Add `packs/<id>/cover.png` and `packs/<id>/pack.json` (copy one from `packs/basic-reactions`).
-   To credit where the GIFs come from, add the optional source fields (see [Source credit](#source-credit)).
-5. Run `python3 scripts/build_index.py`, then commit everything, including the updated `index.json`.
+5. Run `python3 scripts/build_index.py`, then commit everything, including the updated `index.json` and
+   `packs/<id>/items.json`.
 6. Open a pull request and fill in the checklist. The **Validate packs** check must pass.
 
 ### Source credit

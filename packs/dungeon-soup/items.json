@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "dungeon-soup",
+  "items": [
+    {
+      "filename": "ds-myblade-knowitsgood-only.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/ds-myblade-knowitsgood-only.gif",
+      "sha256": "92675a31344ac8e3cf48fe342a95d6b3720590708dfdebb8ead3f9da4dd7ced5",
+      "bytes": 4794537,
+      "title": "ds myblade knowitsgood only",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "ds",
+        "knowitsgood",
+        "myblade",
+        "only"
+      ]
+    },
+    {
+      "filename": "dungeon-cook-bigsubs.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-cook-bigsubs.gif",
+      "sha256": "a877fb0a947d1a138c4474e92d3883e4d7d0b0ecd91a7269794c58c28b8d78c2",
+      "bytes": 2824467,
+      "title": "dungeon cook bigsubs",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "bigsubs",
+        "cook",
+        "dungeon"
+      ]
+    },
+    {
+      "filename": "dungeon-evil-bigsubs.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-evil-bigsubs.gif",
+      "sha256": "5c2a8df50d701dd31e7380526846a59979901f874c6bc62db1018703432e5290",
+      "bytes": 4919311,
+      "title": "dungeon evil bigsubs",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "bigsubs",
+        "dungeon",
+        "evil"
+      ]
+    },
+    {
+      "filename": "dungeon-lemon-bigsubs.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-lemon-bigsubs.gif",
+      "sha256": "d56ddb552eda7315d8447f5306c26a18e30b7b33bcdecc25fab4bccad36332cb",
+      "bytes": 3751371,
+      "title": "dungeon lemon bigsubs",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "bigsubs",
+        "dungeon",
+        "lemon"
+      ]
+    },
+    {
+      "filename": "dungeon-neverask-short-bigsubs.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-neverask-short-bigsubs.gif",
+      "sha256": "5e25471f5a09bb348fb6d62763f9d9d2a0fd0fca79c1a8cbd1bf031a51d1f4c6",
+      "bytes": 3590342,
+      "title": "dungeon neverask short bigsubs",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "bigsubs",
+        "dungeon",
+        "neverask",
+        "short"
+      ]
+    },
+    {
+      "filename": "dungeon-salt-bigsubs.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-salt-bigsubs.gif",
+      "sha256": "d22f5462383cc1b76ca80440cfa03f6c17ca36b8caff84245abc2678722a6bcd",
+      "bytes": 4643129,
+      "title": "dungeon salt bigsubs",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "bigsubs",
+        "dungeon",
+        "salt"
+      ]
+    },
+    {
+      "filename": "dungeon-trash.gif",
+      "url": "https://raw.githubusercontent.com/cjgrover/gifhub-packs/main/packs/dungeon-soup/source/dungeon-trash.gif",
+      "sha256": "aacdeffcba3d1307456193a0651b730b62611916ab12283ee5ebb2f484d0978d",
+      "bytes": 3608685,
+      "title": "dungeon trash",
+      "kind": "gif",
+      "tags": [
+        "barb",
+        "dungeon",
+        "trash"
+      ]
+    }
+  ]
+}
